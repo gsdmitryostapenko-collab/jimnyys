@@ -20,8 +20,8 @@
   <!-- /Yandex.Metrika counter -->
   <title>Jimny: Южно-Сахалинск — GTA 2 style</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='10' y='14' width='44' height='36' rx='6' fill='%23c6ced8'/><rect x='16' y='20' width='32' height='12' rx='2' fill='%23233344'/><circle cx='14' cy='48' r='7' fill='%23111'/><circle cx='50' cy='48' r='7' fill='%23111'/></svg>" />
-  <script type="module" crossorigin src="/assets/index-BBGsUu-h.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-sSXVxWyg.css">
+  <script type="module" crossorigin src="/assets/index-CD6y7jHV.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-52qiPmaF.css">
 </head>
 <body>
   <noscript><div><img src="https://mc.yandex.ru/watch/115648562" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -94,24 +94,18 @@
       <div id="arrow-indicator" class="arrow-indicator hidden"><span>▲</span><small id="arrow-dist">120 м</small></div>
     </div>
 
-    <!-- Touch controls -->
+    <!-- Touch controls: floating analog stick (left thumb) + pedals (right thumb) + single pause button -->
     <div id="touch-controls" class="touch-controls hidden">
-      <div class="tc-left">
-        <button data-key="left" class="tc-btn" aria-label="Руль влево">◀</button>
-        <button data-key="right" class="tc-btn" aria-label="Руль вправо">▶</button>
+      <div id="tc-steer-zone" class="tc-steer-zone"></div>
+      <div id="tc-stick" class="tc-stick" aria-hidden="true">
+        <span class="tc-stick-arr left">◀</span>
+        <span class="tc-stick-arr right">▶</span>
+        <div id="tc-knob" class="tc-knob"></div>
       </div>
-      <div class="tc-mid">
-        <button id="tc-pause" class="tc-btn util" title="Пауза" aria-label="Пауза">⏸</button>
-        <button id="tc-camera" class="tc-btn util" title="Масштаб камеры" aria-label="Камера">🔍</button>
-        <button id="tc-order" class="tc-btn util" title="Другой заказ" aria-label="Другой заказ">🔁</button>
-        <button data-key="handbrake" class="tc-btn util hb">Ручник</button>
-        <button id="tc-horn" class="tc-btn util" title="Клаксон" aria-label="Клаксон">📯</button>
-        <button id="tc-radio" class="tc-btn util" title="Радио" aria-label="Радио">📻</button>
-      </div>
-      <div class="tc-right">
-        <button data-key="brake" class="tc-btn pedal-brake">Торм</button>
-        <button data-key="gas" class="tc-btn gas">Газ</button>
-      </div>
+      <button id="tc-pause" class="tc-pause-btn" aria-label="Пауза" title="Пауза"><span></span></button>
+      <button data-key="handbrake" class="tc-hb" aria-label="Ручник">Ручник</button>
+      <button data-key="brake" class="tc-pedal tc-brake" aria-label="Тормоз и задний ход">Торм</button>
+      <button data-key="gas" class="tc-pedal tc-gas" aria-label="Газ">Газ</button>
     </div>
 
     <!-- Title Screen -->
@@ -131,6 +125,9 @@
           <button id="btn-start-free" class="btn btn-secondary">🗺️ Свободная езда <small>Исследуй город без таймера смены</small></button>
         </div>
 
+        <div class="touch-start-hint">
+          <b>📱 Управление пальцами:</b> коснитесь левой части экрана — там появится джойстик руля. Справа педали «Газ» и «Торм». В паузе — камера и автогаз.
+        </div>
         <div class="controls-grid">
           <div><div style="white-space:nowrap"><kbd>WASD</kbd> / <kbd>↑←↓→</kbd></div><span>Руль и газ</span></div>
           <div><kbd>Space</kbd><span>Ручник / занос</span></div>
@@ -162,6 +159,11 @@
           <button id="btn-toggle-sound" class="btn btn-small">🔊 Звук: Вкл</button>
           <button id="btn-cycle-radio" class="btn btn-small">📻 Радио: Волна 65</button>
           <button id="btn-pause-repair" class="btn btn-small">🔧 Эвакуатор до СТО (₽500)</button>
+        </div>
+        <div class="panel-grid-btns touch-menu-btns">
+          <button id="btn-pause-camera" class="btn btn-small">🔍 Камера: стандарт</button>
+          <button id="btn-pause-order" class="btn btn-small">🔁 Другой заказ</button>
+          <button id="btn-pause-autogas" class="btn btn-small">🦶 Автогаз: Выкл</button>
         </div>
         <div class="menu-buttons">
           <button id="btn-resume" class="btn btn-primary">Продолжить (Esc)</button>
