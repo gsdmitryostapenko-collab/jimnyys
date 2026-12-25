@@ -2,11 +2,14 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1726" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>Jimny: Южно-Сахалинск — GTA 2 style</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='10' y='14' width='44' height='36' rx='6' fill='%23c6ced8'/><rect x='16' y='20' width='32' height='12' rx='2' fill='%23233344'/><circle cx='14' cy='48' r='7' fill='%23111'/><circle cx='50' cy='48' r='7' fill='%23111'/></svg>" />
-  <script type="module" crossorigin src="/assets/index-DKOiY_yz.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BVNroVlM.css">
+  <script type="module" crossorigin src="/assets/index-BBGsUu-h.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-sSXVxWyg.css">
 </head>
 <body>
   <div id="app">
@@ -81,17 +84,20 @@
     <!-- Touch controls -->
     <div id="touch-controls" class="touch-controls hidden">
       <div class="tc-left">
-        <button data-key="left" class="tc-btn">◀</button>
-        <button data-key="right" class="tc-btn">▶</button>
-      </div>
-      <div class="tc-right">
-        <button data-key="brake" class="tc-btn small">Торм</button>
-        <button data-key="handbrake" class="tc-btn small">Ручник</button>
-        <button data-key="gas" class="tc-btn gas">Газ</button>
+        <button data-key="left" class="tc-btn" aria-label="Руль влево">◀</button>
+        <button data-key="right" class="tc-btn" aria-label="Руль вправо">▶</button>
       </div>
       <div class="tc-mid">
-        <button id="tc-horn" class="tc-btn tiny">📯</button>
-        <button id="tc-radio" class="tc-btn tiny">📻</button>
+        <button id="tc-pause" class="tc-btn util" title="Пауза" aria-label="Пауза">⏸</button>
+        <button id="tc-camera" class="tc-btn util" title="Масштаб камеры" aria-label="Камера">🔍</button>
+        <button id="tc-order" class="tc-btn util" title="Другой заказ" aria-label="Другой заказ">🔁</button>
+        <button data-key="handbrake" class="tc-btn util hb">Ручник</button>
+        <button id="tc-horn" class="tc-btn util" title="Клаксон" aria-label="Клаксон">📯</button>
+        <button id="tc-radio" class="tc-btn util" title="Радио" aria-label="Радио">📻</button>
+      </div>
+      <div class="tc-right">
+        <button data-key="brake" class="tc-btn pedal-brake">Торм</button>
+        <button data-key="gas" class="tc-btn gas">Газ</button>
       </div>
     </div>
 
