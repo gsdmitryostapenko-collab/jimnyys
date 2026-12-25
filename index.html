@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jimny: Южно-Сахалинск — GTA 2 style</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect x='10' y='14' width='44' height='36' rx='6' fill='%23c6ced8'/><rect x='16' y='20' width='32' height='12' rx='2' fill='%23233344'/><circle cx='14' cy='48' r='7' fill='%23111'/><circle cx='50' cy='48' r='7' fill='%23111'/></svg>" />
+  <script type="module" crossorigin src="/assets/index-DKOiY_yz.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BVNroVlM.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="hud-top-left">
+        <div class="cash-row">
+          <span id="hud-cash" class="cash">₽ 0</span>
+          <span id="hud-stars" class="stars" title="Уровень розыска">★★★★★</span>
+        </div>
+        <div id="hud-shift" class="shift-pill">
+          <span id="hud-orders">Заказы: 0 / 6</span>
+          <span class="sep">•</span>
+          <span id="hud-shift-time">09:00</span>
+        </div>
+      </div>
+
+      <div id="mission-card" class="mission-card">
+        <div class="mission-top">
+          <span id="mission-tag" class="mission-tag">ЗАКАЗ</span>
+          <span id="mission-timer" class="mission-timer">00:45</span>
+        </div>
+        <div id="mission-title" class="mission-title">Забрать заказ</div>
+        <div id="mission-sub" class="mission-sub">Следуйте за жёлтым маркером</div>
+        <div class="mission-bar"><div id="mission-bar-fill"></div></div>
+      </div>
+
+      <div class="hud-bottom-left">
+        <div class="minimap-wrap">
+          <canvas id="minimap" width="210" height="210"></canvas>
+          <div class="minimap-n">С</div>
+        </div>
+      </div>
+
+      <div class="hud-bottom-right">
+        <div class="speed-box">
+          <div id="hud-street" class="hud-street">Южно-Сахалинск</div>
+          <div class="speed-main"><span id="speed-val">0</span><span class="speed-unit">км/ч</span></div>
+          <div class="speed-meta">
+            <span id="gear-badge" class="gear-badge">D</span>
+            <span class="fwd-badge">4WD</span>
+            <span id="surface-badge" class="surface-badge">Асфальт</span>
+          </div>
+          <div class="hp-label">Состояние Jimny</div>
+          <div class="hp-bar"><div id="hp-fill"></div></div>
+        </div>
+        <div class="quick-keys">
+          <span><b>Space</b> ручник</span>
+          <span><b>H</b> клаксон</span>
+          <span><b>R</b> радио</span>
+          <span><b>C</b> камера</span>
+          <span><b>N</b> другой заказ</span>
+          <span><b>Esc</b> пауза</span>
+        </div>
+      </div>
+
+      <div id="zone-prompt" class="zone-prompt hidden">Остановитесь для сервиса</div>
+      <div id="toast" class="toast hidden"></div>
+      <div id="district-toast" class="district-toast hidden">
+        <div id="district-toast-sub" class="dt-sub">Южно-Сахалинск</div>
+        <div id="district-toast-main" class="dt-main">Центр</div>
+      </div>
+      <div id="radio-toast" class="radio-toast hidden">
+        <span class="radio-icon">📻</span>
+        <div><div class="radio-label">РАДИО</div><div id="radio-name" class="radio-name">Волна 65 FM</div></div>
+      </div>
+      <div id="arrow-indicator" class="arrow-indicator hidden"><span>▲</span><small id="arrow-dist">120 м</small></div>
+    </div>
+
+    <!-- Touch controls -->
+    <div id="touch-controls" class="touch-controls hidden">
+      <div class="tc-left">
+        <button data-key="left" class="tc-btn">◀</button>
+        <button data-key="right" class="tc-btn">▶</button>
+      </div>
+      <div class="tc-right">
+        <button data-key="brake" class="tc-btn small">Торм</button>
+        <button data-key="handbrake" class="tc-btn small">Ручник</button>
+        <button data-key="gas" class="tc-btn gas">Газ</button>
+      </div>
+      <div class="tc-mid">
+        <button id="tc-horn" class="tc-btn tiny">📯</button>
+        <button id="tc-radio" class="tc-btn tiny">📻</button>
+      </div>
+    </div>
+
+    <!-- Title Screen -->
+    <div id="title-screen" class="overlay title-overlay">
+      <div class="title-card">
+        <div class="title-kicker">SAKHALIN 65 • GTA II STYLE</div>
+        <h1 class="game-logo"><span class="logo-jimny">JIMNY</span><span class="logo-city">ЮЖНО-САХАЛИНСК</span></h1>
+        <p class="tagline">Реальный Южно-Сахалинск по OpenStreetMap. Серебристый JB33W на больших колёсах, площадь Ленина с ёлкой и настоящие улицы.</p>
+
+        <div class="color-picker">
+          <span class="cp-label">Цвет кузова Suzuki Jimny JB33W:</span>
+          <div id="title-colors" class="swatches"></div>
+        </div>
+
+        <div class="menu-buttons">
+          <button id="btn-start-shift" class="btn btn-primary">🚕 Рабочая смена <small>6 заказов до конца смены</small></button>
+          <button id="btn-start-free" class="btn btn-secondary">🗺️ Свободная езда <small>Исследуй город без таймера смены</small></button>
+        </div>
+
+        <div class="controls-grid">
+          <div><div style="white-space:nowrap"><kbd>WASD</kbd> / <kbd>↑←↓→</kbd></div><span>Руль и газ</span></div>
+          <div><kbd>Space</kbd><span>Ручник / занос</span></div>
+          <div><kbd>H</kbd><span>Клаксон</span></div>
+          <div><kbd>R</kbd><span>Радиостанция</span></div>
+          <div><kbd>C</kbd><span>Ближняя / дальняя камера</span></div>
+          <div><kbd>Esc</kbd><span>Пауза и гараж</span></div>
+        </div>
+
+        <div class="features-row">
+          <span>❄️ Снег и лёд</span><span>🚙 Полный привод</span><span>🚓 Погони ДПС</span><span>📻 Синт-радио</span><span>🗺️ Карта OSM</span>
+        </div>
+        <div id="best-record" class="best-record hidden"></div>
+        <div style="margin-top:10px;font-size:10px;opacity:0.55">Данные карты: © OpenStreetMap contributors (ODbL) • Верх карты — север</div>
+      </div>
+    </div>
+
+    <!-- Pause Screen -->
+    <div id="pause-screen" class="overlay hidden">
+      <div class="panel">
+        <div class="panel-kicker">ПАУЗА</div>
+        <h2>Остановка у обочины</h2>
+        <div class="panel-section">
+          <div class="panel-label">Цвет Jimny</div>
+          <div id="pause-colors" class="swatches"></div>
+        </div>
+        <div class="panel-grid-btns">
+          <button id="btn-toggle-light" class="btn btn-small">☀️ Свет: Зимние сумерки</button>
+          <button id="btn-toggle-sound" class="btn btn-small">🔊 Звук: Вкл</button>
+          <button id="btn-cycle-radio" class="btn btn-small">📻 Радио: Волна 65</button>
+          <button id="btn-pause-repair" class="btn btn-small">🔧 Эвакуатор до СТО (₽500)</button>
+        </div>
+        <div class="menu-buttons">
+          <button id="btn-resume" class="btn btn-primary">Продолжить (Esc)</button>
+          <div class="two-col">
+            <button id="btn-restart" class="btn btn-secondary">Начать заново</button>
+            <button id="btn-to-title" class="btn btn-secondary">В главное меню</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- End Screen -->
+    <div id="end-screen" class="overlay hidden">
+      <div class="panel">
+        <div id="end-kicker" class="panel-kicker">СМЕНА ЗАВЕРШЕНА</div>
+        <h2 id="end-title">Лучший водитель Южно-Сахалинска!</h2>
+        <p id="end-sub" class="end-sub">Все заказы выполнены, клиенты довольны.</p>
+        <div id="end-stats" class="stats-grid"></div>
+        <div class="menu-buttons">
+          <button id="btn-end-primary" class="btn btn-primary">Новая смена</button>
+          <div class="two-col">
+            <button id="btn-end-secondary" class="btn btn-secondary">Свободная езда</button>
+            <button id="btn-end-menu" class="btn btn-secondary">В меню</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
